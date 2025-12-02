@@ -61,3 +61,6 @@ function cancelRental(bookingId) {
     }
 }
 
+
+
+

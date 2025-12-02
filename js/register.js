@@ -24,20 +24,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            // Create user in Cognito
-            const signUpResponse = await Amplify.Auth.signUp({
-                username: email,
-                password: password,
-                attributes: {
+            let signUpResponse;
+            // Check if using mock auth
+            const USE_MOCK = (typeof window !== 'undefined' && window.USE_MOCK_AUTH === true) ||
+                            (typeof USE_MOCK_AUTH !== 'undefined' && USE_MOCK_AUTH) ||
+                            (typeof Amplify === 'undefined' || (typeof Amplify !== 'undefined' && !Amplify.Auth));
+            
+            console.log('Registration attempt - Using mock auth:', USE_MOCK);
+            
+            if (USE_MOCK) {
+                signUpResponse = MockAuth.signUp(email, password, {
                     email: email,
                     phone_number: phone,
                     name: fullName
-                }
-            });
+                });
+            } else {
+                signUpResponse = await Amplify.Auth.signUp({
+                    username: email,
+                    password: password,
+                    attributes: {
+                        email: email,
+                        phone_number: phone,
+                        name: fullName
+                    }
+                });
+            }
 
             console.log('Registration successful:', signUpResponse);
             
-            successMessage.textContent = 'Account created! Please check your email to verify your account.';
+            successMessage.textContent = USE_MOCK 
+                ? 'Account created successfully! You can now login.'
+                : 'Account created! Please check your email to verify your account.';
             successMessage.style.display = 'block';
             
             // Redirect to login after 3 seconds
@@ -51,4 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+
+
 

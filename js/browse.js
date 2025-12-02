@@ -73,3 +73,6 @@ function bookFacility(facilityId) {
     window.location.href = `booking.html?facility=${facilityId}`;
 }
 
+
+
+

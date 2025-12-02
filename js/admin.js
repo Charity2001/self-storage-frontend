@@ -135,3 +135,6 @@ function contactCustomer(email) {
     window.location.href = `mailto:${email}`;
 }
 
+
+
+

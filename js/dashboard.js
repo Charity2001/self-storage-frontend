@@ -77,3 +77,6 @@ function viewUnitDetails(bookingId) {
     window.location.href = `my-units.html?booking=${bookingId}`;
 }
 
+
+
+

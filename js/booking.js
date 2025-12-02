@@ -130,3 +130,6 @@ function continueToPayment() {
     window.location.href = 'payment.html';
 }
 
+
+
+
