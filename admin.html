@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Self-Storage App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Admin Portal</div>
+            <div class="nav-right">
+                <select id="facilitySelect" class="filter-select">
+                    <option value="">Select Facility</option>
+                </select>
+                <div class="user-menu">
+                    <span id="adminName">Admin</span>
+                    <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" data-status="all">All</button>
+            <button class="filter-btn" data-status="available">Available</button>
+            <button class="filter-btn" data-status="reserved">Reserved</button>
+            <button class="filter-btn" data-status="cancelling">Cancelling</button>
+            <button class="filter-btn" data-status="problem">Problem</button>
+            <button class="filter-btn" data-status="unavailable">Unavailable</button>
+        </div>
+
+        <div class="search-box-container">
+            <input type="text" id="searchBox" placeholder="Search units..." class="search-box">
+            <button class="btn btn-secondary" id="searchBtn">Search</button>
+        </div>
+
+        <div class="section">
+            <h2>Storage Units - <span id="selectedFacilityName">Select Facility</span></h2>
+            <div id="adminUnitsList" class="admin-units-list">
+                <!-- Units will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Status Modal -->
+    <div id="changeStatusModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Change Status - Unit <span id="statusUnitId"></span></h2>
+            <form id="changeStatusForm">
+                <div class="form-group">
+                    <label>Current Status: <span id="currentStatus"></span></label>
+                </div>
+                <div class="form-group">
+                    <label>New Status</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="newStatus" value="available"> Available</label>
+                        <label><input type="radio" name="newStatus" value="unavailable"> Unavailable</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="statusReason">Reason (if Unavailable)</label>
+                    <select id="statusReason" class="form-control">
+                        <option value="maintenance">Maintenance</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="statusNotes">Notes</label>
+                    <textarea id="statusNotes" rows="4" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aws-amplify@5/dist/aws-amplify.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
+

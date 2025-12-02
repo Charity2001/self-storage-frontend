@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Control - Self-Storage App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="back-btn">← Back</a>
+            <div class="logo">Unit Access Control</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="unit-selector">
+            <label for="unitSelect">Select Unit:</label>
+            <select id="unitSelect" class="form-control">
+                <option value="">-- Select Unit --</option>
+            </select>
+        </div>
+
+        <div id="accessControlContent" style="display:none;">
+            <div class="unlock-section">
+                <div class="unlock-card">
+                    <h2>🔓 UNLOCK UNIT</h2>
+                    <button class="btn btn-primary btn-large" id="unlockBtn">Tap to Unlock</button>
+                    <p>Last opened: <span id="lastOpened">Never</span></p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Notification Settings</h2>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="notifyOpen" checked> Notify me when unit is opened
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="notifyShare" checked> Notify me when access is shared
+                </label>
+                <button class="btn btn-secondary" id="saveNotifications">Save Settings</button>
+            </div>
+
+            <div class="section">
+                <h2>Shared Access</h2>
+                <div id="sharedAccessList" class="shared-access-list">
+                    <!-- Shared access will be loaded here -->
+                </div>
+                <button class="btn btn-primary" id="shareAccessBtn">+ Share Access</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Access Modal -->
+    <div id="shareAccessModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Share Access to Unit <span id="shareUnitId"></span></h2>
+            <form id="shareAccessForm">
+                <div class="form-group">
+                    <label for="shareEmail">Email</label>
+                    <input type="email" id="shareEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Access Type</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="accessType" value="permanent" checked> Permanent</label>
+                        <label><input type="radio" name="accessType" value="temporary"> Temporary</label>
+                    </div>
+                </div>
+                <div id="temporaryDates" style="display:none;">
+                    <div class="form-group">
+                        <label for="shareStartDate">Start Date</label>
+                        <input type="date" id="shareStartDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="shareEndDate">End Date</label>
+                        <input type="date" id="shareEndDate">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Invitation</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aws-amplify@5/dist/aws-amplify.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/access-control.js"></script>
+</body>
+</html>
+
